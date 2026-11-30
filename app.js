@@ -179,8 +179,8 @@ async function loadBuffers() {
     if (!audioCtx) audioCtx = new AudioContextClass();
 
     const [dryRes, wetRes] = await Promise.all([
-      fetch('logue_dry.wav'),
-      fetch('logue_wet.wav')
+      fetch('synth_dry.wav'),
+      fetch('synth_wet.wav')
     ]);
 
     const [dryData, wetData] = await Promise.all([
@@ -226,7 +226,7 @@ function setupWebAudioDemo() {
         playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
         playBtn.classList.add("playing");
       } else {
-        playText.textContent = 'Riproduci Synth ("Logue Reference")';
+        playText.textContent = 'Riproduci Synth ("Hardware Synth Reference")';
         playIcon.innerHTML = '<path d="M5 3l14 9-14 9V3z"/>';
         playBtn.classList.remove("playing");
       }
@@ -341,7 +341,7 @@ function setupWebAudioDemo() {
       dryBtn.classList.add("active");
       if (wetBtn) wetBtn.classList.remove("active");
       if (dspStatus) {
-        dspStatus.textContent = "Attivo: BYPASS (Korg Minilogue Dry Diretto)";
+        dspStatus.textContent = "Attivo: BYPASS (Hardware Synth Dry Diretto)";
         dspStatus.style.color = "var(--primary)";
       }
 
