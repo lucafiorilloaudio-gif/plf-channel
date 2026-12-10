@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLF Detector v1.0.0 — Analizzatore Audio Master &amp; Mix ITU-R BS.1770 (VST3)</title>
+  <meta name="description" content="PLF Detector: Plugin VST3 di sola analisi a latenza zero e pass-through bit-identico per Ableton Live. LUFS BS.1770, True Peak 4x, bande spettrali, correlazione stereo e target Preset Laoum.">
+  <meta name="keywords" content="PLF Detector, LUFS meter vst3, true peak dBTP ableton, analizzatore mastering vst3, ITU-R BS.1770, EBU R128, PLF Audio Lab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" style="background: linear-gradient(90deg, #10b981, #22d3ee, #38bdf8); color: #04101d; font-weight: 700;">
+    🎯 <strong>NUOVO: PLF Detector v1.0.0</strong> &mdash; Analizzatore Master &amp; Mix ITU-R BS.1770 a Pass-Through Bit-Identico per Ableton Live
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">PLF</span>
+        <span class="logo-text">AUDIO LAB <span class="logo-sub">AUDIO DSP</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" style="color: var(--primary); font-weight: 700;">← Tutti i Plugin</a>
+        <a href="space-designer.html" class="nav-link">Space Designer</a>
+        <a href="little-cosm.html" class="nav-link">Little Cosm</a>
+        <a href="sequentia.html" class="nav-link">Sequentia</a>
+        <a href="channel.html" class="nav-link">Channel</a>
+        <a href="eyeliner.html" class="nav-link">Eyeliner</a>
+        <a href="unmask.html" class="nav-link">Unmask</a>
+        <a href="detector.html" class="nav-link active" style="color: #22d3ee; font-weight: 700;">PLF Detector</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="INSTALLA_PLF_Detector.exe" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, #10b981, #22d3ee); color: #04101d;">
+          <span>Scarica .EXE (Detector)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge" style="background: rgba(34, 211, 238, 0.15); color: #22d3ee; border-color: rgba(34, 211, 238, 0.35);">
+          ANALIZZATORE AUDIO VST3 64-BIT &bull; ABLETON LIVE &amp; WINDOWS X64
+        </div>
+        <h1 class="hero-title">
+          Controllo Chirurgico su Master &amp; Mix:<br>
+          <span class="gradient-text" style="background: linear-gradient(135deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PLF Detector v1.0.0</span>
+        </h1>
+        <p class="hero-subtitle">
+          Plugin di <strong>sola analisi in tempo reale</strong> progettato per la traccia Master di Ableton Live su musica elettronica. Pass-through <strong>rigorosamente bit-identico</strong> a <strong>zero latenza</strong> (null test garantito), semafori accessibili (colore + forma + testo), preset <strong>&ldquo;Laoum&rdquo;</strong> personalizzabile e report esportabile negli appunti con un clic.
+        </p>
+
+        <div class="hero-cta">
+          <a href="INSTALLA_PLF_Detector.exe" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, #10b981, #22d3ee); color: #04101d;">
+            <span>Scarica PLF Detector (.EXE)</span>
+            <span class="btn-subtext">Installer 1-Click per Windows &bull; Pronto per Ableton</span>
+          </a>
+          <a href="PLF_Detector_vst3_PLF_Audio_Lab.zip" class="btn btn-secondary btn-lg">
+            <span>Scarica Archivio ZIP (.ZIP)</span>
+            <span class="btn-subtext">Bundle VST3 portabile + README</span>
+          </a>
+          <a href="index.html#catalog" class="btn btn-secondary btn-lg">
+            <span>← Torna al Catalogo</span>
+          </a>
+        </div>
+
+        <div class="hero-specs-pill">
+          <div class="spec-pill-item">
+            <span class="spec-icon">⚡</span>
+            <span>Pass-Through Bit-Identico (0 Campioni)</span>
+          </div>
+          <div class="spec-pill-item">
+            <span class="spec-icon">📊</span>
+            <span>ITU-R BS.1770-4 / EBU R128 + LRA</span>
+          </div>
+          <div class="spec-pill-item">
+            <span class="spec-icon">🔬</span>
+            <span>True Peak 4x FIR Polifase + OVER Latch</span>
+          </div>
+          <div class="spec-pill-item">
+            <span class="spec-icon">↔️</span>
+            <span>7 Bande FFT 8192 pt + Correlazione Stereo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Plugin Interface Preview -->
+      <div style="margin-top: 40px; text-align: center;">
+        <div style="background: #0b0f17; border: 1px solid rgba(34, 211, 238, 0.4); border-radius: 14px; padding: 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 0 25px rgba(34, 211, 238, 0.18);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.85rem; font-family: var(--font-mono); color: #94a3b8;">
+            <div><span style="color:#ef4444;">●</span> <span style="color:#eab308;">●</span> <span style="color:#22c55e;">●</span> &nbsp; PLF DETECTOR // MASTER &amp; MIX ANALYZER</div>
+            <div style="color: #22d3ee; font-weight: 700;">PRESET LAOUM &bull; ZERO LATENCY &bull; BIT-IDENTICAL</div>
+          </div>
+          <img src="plf_detector_gui.png" alt="PLF Detector VST3 GUI" style="max-width: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.8);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Features Section -->
+  <section class="specs-section">
+    <div class="container">
+      <div class="section-header" style="text-align:center; max-width:800px; margin:0 auto 36px auto;">
+        <h2 style="font-size:2.2rem; font-weight:800; margin-bottom:12px;">
+          Metriche di Precisione per <span class="gradient-text" style="background: linear-gradient(135deg, #34d399, #22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Mix &amp; Mastering</span>
+        </h2>
+        <p style="color:var(--text-muted); font-size:1.05rem;">
+          Tutte le misure sono elaborate su thread dedicato tramite FIFO lock-free: zero allocazioni o blocchi sul thread audio.
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-icon" style="color: #34d399;">🔊</div>
+          <h3>Loudness BS.1770 &amp; Storico 60 s</h3>
+          <p>
+            Momentaneo (400 ms), Short-Term (3 s), Integrato con doppio gate (-70 LUFS e -10 LU), LRA (EBU Tech 3342), PSR/Cresta e grafico scorrevole a 60 secondi con fascia verde target.
+          </p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon" style="color: #22d3ee;">⚡</div>
+          <h3>True Peak 4x FIR &amp; Sample Peak</h3>
+          <p>
+            Sovracampionamento 4x con filtro FIR polifase a finestra di Kaiser (48 tap), latch <strong>OVER</strong> sopra -0.5 dBTP in modalit&agrave; MASTER e controllo headroom (~ -6 dBFS) in modalit&agrave; MIX.
+          </p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon" style="color: #34d399;">🎛️</div>
+          <h3>7 Bande Spettrali (% Energia)</h3>
+          <p>
+            FFT a 8192 punti (Hann, 75% overlap) su finestra selezionabile (3 s, 10 s, dall'ultimo reset): SUB, BASSI, SOTTO 250, LOW-MID, MEDI, ARIA e ARIA ALTA, con avviso <strong>DROP SENZA ARIA</strong>.
+          </p>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon" style="color: #22d3ee;">🧭</div>
+          <h3>Stereo, Plateau, Silenzio &amp; Report</h3>
+          <p>
+            Correlazione L/R (-1..+1) con allarme compatibilit&agrave; mono, Side %, timer indicativo <strong>Sezione ferma da</strong>, rilevatore <strong>Silenzio / Coda?</strong>, Freeze, doppio clic reset e Copia Report.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preset Laoum Target Table + Ableton Guide -->
+  <section class="container" style="padding: 40px 24px 60px 24px;">
+    <div style="background: #11151c; border: 1px solid #232a36; border-radius: 14px; padding: 32px; margin-bottom: 24px;">
+      <h3 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 16px;">
+        Soglie Predefinite &mdash; Preset &ldquo;Laoum&rdquo; (modificabili in Impostazioni)
+      </h3>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; color:#cbd5e1; font-size:0.95rem; text-align:left;">
+          <thead>
+            <tr style="border-bottom:1px solid #263042; color:#94a3b8;">
+              <th style="padding:10px 8px;">Metrica</th>
+              <th style="padding:10px 8px;">Modalit&agrave;</th>
+              <th style="padding:10px 8px; color:#34d399;">● OK (Verde)</th>
+              <th style="padding:10px 8px; color:#fbbf24;">▲ ATTENZIONE (Giallo)</th>
+              <th style="padding:10px 8px; color:#f43f5e;">■ FUORI TARGET (Rosso)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">LUFS Integrato</td>
+              <td style="padding:10px 8px;">MASTER (&ge; 20 s)</td>
+              <td style="padding:10px 8px;">-13.5 .. -11.5</td>
+              <td style="padding:10px 8px;">-15..-13.5 / -11.5..-11</td>
+              <td style="padding:10px 8px;">&gt; -11 (schiacciato) / &lt; -15 (timido)</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">True Peak Max</td>
+              <td style="padding:10px 8px;">MASTER</td>
+              <td style="padding:10px 8px;">&le; -1.0 dBTP</td>
+              <td style="padding:10px 8px;">-1.0 .. -0.5 dBTP</td>
+              <td style="padding:10px 8px;">&gt; -0.5 dBTP (OVER latched)</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">Sample Peak Max</td>
+              <td style="padding:10px 8px;">MIX</td>
+              <td style="padding:10px 8px;">-9.0 .. -4.0 dBFS</td>
+              <td style="padding:10px 8px;">-4..-1 o &lt; -9 dBFS</td>
+              <td style="padding:10px 8px;">&gt; -1.0 dBFS (no headroom)</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">SUB (20&ndash;60 Hz)</td>
+              <td style="padding:10px 8px;">MIX &amp; MASTER</td>
+              <td style="padding:10px 8px;">15% .. 25%</td>
+              <td style="padding:10px 8px;">25&ndash;35% o &lt; 15%</td>
+              <td style="padding:10px 8px;">&gt; 35%</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">SOTTO 250 Hz</td>
+              <td style="padding:10px 8px;">MIX &amp; MASTER</td>
+              <td style="padding:10px 8px;">70% .. 80%</td>
+              <td style="padding:10px 8px;">80&ndash;85% o &lt; 70%</td>
+              <td style="padding:10px 8px;">&gt; 85%</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1e2636;">
+              <td style="padding:10px 8px; font-weight:700;">ARIA (&gt; 2 kHz)</td>
+              <td style="padding:10px 8px;">MIX &amp; MASTER</td>
+              <td style="padding:10px 8px;">&ge; 2%</td>
+              <td style="padding:10px 8px;">1% .. 2%</td>
+              <td style="padding:10px 8px;">&lt; 1% (&gt;10 s su drop &rarr; avviso)</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 8px; font-weight:700;">Correlazione L/R</td>
+              <td style="padding:10px 8px;">MIX &amp; MASTER</td>
+              <td style="padding:10px 8px;">0.30 .. 1.00</td>
+              <td style="padding:10px 8px;">0.00 .. 0.30</td>
+              <td style="padding:10px 8px;">&lt; 0.00 per &gt; 2 s (MONO ALERT)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="background: #11151c; border: 1px solid #232a36; border-radius: 14px; padding: 32px;">
+      <h3 style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 16px;">
+        Dove inserire PLF Detector in Ableton Live
+      </h3>
+      <ol style="color: #cbd5e1; font-size: 1rem; line-height: 1.8; margin-left: 20px;">
+        <li><strong>Modalit&agrave; MASTER:</strong> inserisci <strong>PLF Detector</strong> sulla traccia Master come <strong>ultimo dispositivo dopo il limiter</strong> finale per verificare LUFS integrati e True Peak.</li>
+        <li><strong>Modalit&agrave; MIX:</strong> inserisci <strong>PLF Detector</strong> sulla traccia Master <strong>prima del limiter</strong> per controllare il margine di headroom (~ -6 dBFS).</li>
+        <li><strong>Scansione VST3:</strong> in Ableton Live vai in <em>Preferenze &gt; Plug-in</em>, attiva <em>Usa cartella Plug-in di sistema VST3</em> e clicca <strong>Rescan</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="logo-text" style="font-weight: 800;">PLF AUDIO LAB</span>
+        <p style="color: #64748b; font-size: 0.85rem; margin-top: 6px;">
+          Suite di plugin audio VST3 di precisione per Ableton Live su Windows x64.
+        </p>
+      </div>
+      <div>
+        <a href="index.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">Catalogo Completo (7 Plugin)</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
