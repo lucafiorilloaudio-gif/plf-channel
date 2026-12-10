@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PLF Detector v1.0.0 — Analizzatore Audio Master &amp; Mix ITU-R BS.1770 (VST3)</title>
+  <title>PLF Detector v1.1.0 — Analizzatore Audio &amp; Equalizzatore Adattivo ITU-R BS.1770 (VST3)</title>
   <meta name="description" content="PLF Detector: Plugin VST3 di sola analisi a latenza zero e pass-through bit-identico per Ableton Live. LUFS BS.1770, True Peak 4x, bande spettrali, correlazione stereo e target Preset Laoum.">
   <meta name="keywords" content="PLF Detector, LUFS meter vst3, true peak dBTP ableton, analizzatore mastering vst3, ITU-R BS.1770, EBU R128, PLF Audio Lab">
 
@@ -17,7 +17,7 @@
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar" style="background: linear-gradient(90deg, #10b981, #22d3ee, #38bdf8); color: #04101d; font-weight: 700;">
-    🎯 <strong>NUOVO: PLF Detector v1.0.0</strong> &mdash; Analizzatore Master &amp; Mix ITU-R BS.1770 a Pass-Through Bit-Identico per Ableton Live
+    🎯 <strong>NUOVO: PLF Detector v1.1.0</strong> &mdash; Analizzatore Master/Mix ITU-R BS.1770 + Equalizzatore Adattivo in Tempo Reale per Ableton Live
   </div>
 
   <!-- Navigation Bar -->
@@ -56,10 +56,10 @@
         </div>
         <h1 class="hero-title">
           Controllo Chirurgico su Master &amp; Mix:<br>
-          <span class="gradient-text" style="background: linear-gradient(135deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PLF Detector v1.0.0</span>
+          <span class="gradient-text" style="background: linear-gradient(135deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PLF Detector v1.1.0</span>
         </h1>
         <p class="hero-subtitle">
-          Plugin di <strong>sola analisi in tempo reale</strong> progettato per la traccia Master di Ableton Live su musica elettronica. Pass-through <strong>rigorosamente bit-identico</strong> a <strong>zero latenza</strong> (null test garantito), semafori accessibili (colore + forma + testo), preset <strong>&ldquo;Laoum&rdquo;</strong> personalizzabile e report esportabile negli appunti con un clic.
+          Plugin di <strong>analisi in tempo reale</strong> progettato per la traccia Master di Ableton Live con sezione di <strong>Equalizzazione Adattiva correttiva a 8 bande</strong> attivabile o bypassabile. In bypass il pass-through &egrave; <strong>rigorosamente bit-identico</strong> a <strong>zero latenza</strong>; quando l'EQ &egrave; attivo, apprende la curva ottimale durante la riproduzione rispetto ai target del preset <strong>&ldquo;Laoum&rdquo;</strong>.
         </p>
 
         <div class="hero-cta">
@@ -132,17 +132,17 @@
 
         <div class="module-card">
           <div class="module-icon" style="color: #22d3ee;">⚡</div>
-          <h3>True Peak 4x FIR &amp; Sample Peak</h3>
+          <h3>Equalizzazione Adattiva (Attivabile / Bypass)</h3>
           <p>
-            Sovracampionamento 4x con filtro FIR polifase a finestra di Kaiser (48 tap), latch <strong>OVER</strong> sopra -0.5 dBTP in modalit&agrave; MASTER e controllo headroom (~ -6 dBFS) in modalit&agrave; MIX.
+            Banco correttivo a 8 bande a zero latenza (38 Hz - 10 kHz) con Auto-Gain RMS: apprende progressivamente lo spettro durante la riproduzione rispetto ai target Laoum, con controlli Blocca Curva, Azzera e Intensit&agrave; 0&ndash;100%. In bypass resta 100% bit-identico.
           </p>
         </div>
 
         <div class="module-card">
           <div class="module-icon" style="color: #34d399;">🎛️</div>
-          <h3>7 Bande Spettrali (% Energia)</h3>
+          <h3>True Peak 4x FIR &amp; 7 Bande Spettrali</h3>
           <p>
-            FFT a 8192 punti (Hann, 75% overlap) su finestra selezionabile (3 s, 10 s, dall'ultimo reset): SUB, BASSI, SOTTO 250, LOW-MID, MEDI, ARIA e ARIA ALTA, con avviso <strong>DROP SENZA ARIA</strong>.
+            Sovracampionamento 4x FIR polifase (latch OVER &gt; -0.5 dBTP), modalit&agrave; MIX/MASTER e analisi FFT 8192 punti su 7 bande (SUB, BASSI, SOTTO 250, LOW-MID, MEDI, ARIA, ARIA ALTA) con avviso DROP SENZA ARIA.
           </p>
         </div>
 
