@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PLF Detector v1.1.1 — Analizzatore Audio &amp; Equalizzatore Adattivo ITU-R BS.1770 (VST3)</title>
+  <title>PLF Detector v1.2.0 — Analizzatore Audio &amp; Correttore Adattivo EQ/LUFS/True-Peak (VST3)</title>
   <meta name="description" content="PLF Detector: Plugin VST3 di sola analisi a latenza zero e pass-through bit-identico per Ableton Live. LUFS BS.1770, True Peak 4x, bande spettrali, correlazione stereo e target Preset Laoum.">
   <meta name="keywords" content="PLF Detector, LUFS meter vst3, true peak dBTP ableton, analizzatore mastering vst3, ITU-R BS.1770, EBU R128, PLF Audio Lab">
 
@@ -17,7 +17,7 @@
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar" style="background: linear-gradient(90deg, #10b981, #22d3ee, #38bdf8); color: #04101d; font-weight: 700;">
-    🎯 <strong>NUOVO: PLF Detector v1.1.1</strong> &mdash; Analizzatore Master/Mix ITU-R BS.1770 + Equalizzatore Adattivo in Tempo Reale per Ableton Live
+    🎯 <strong>NUOVO: PLF Detector v1.2.0</strong> &mdash; Analizzatore Master/Mix ITU-R BS.1770 + Correttore Adattivo (EQ 8 Bande, Loudness &amp; Limiter True-Peak) per Ableton Live
   </div>
 
   <!-- Navigation Bar -->
@@ -56,10 +56,10 @@
         </div>
         <h1 class="hero-title">
           Controllo Chirurgico su Master &amp; Mix:<br>
-          <span class="gradient-text" style="background: linear-gradient(135deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PLF Detector v1.1.1</span>
+          <span class="gradient-text" style="background: linear-gradient(135deg, #34d399 0%, #22d3ee 55%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PLF Detector v1.2.0</span>
         </h1>
         <p class="hero-subtitle">
-          Plugin di <strong>analisi in tempo reale</strong> progettato per la traccia Master di Ableton Live con sezione di <strong>Equalizzazione Adattiva correttiva a 8 bande</strong> attivabile o bypassabile. In bypass il pass-through &egrave; <strong>rigorosamente bit-identico</strong> a <strong>zero latenza</strong>; quando l'EQ &egrave; attivo, apprende la curva ottimale durante la riproduzione rispetto ai target del preset <strong>&ldquo;Laoum&rdquo;</strong>.
+          Plugin di <strong>analisi e correzione adattiva in tempo reale</strong> progettato per la traccia Master di Ableton Live con sezione attivabile/bypassabile di <strong>EQ a 8 bande + controllo adattivo Loudness (LUFS) e Limiter True-Peak 4x a zero latenza</strong>. In bypass il pass-through &egrave; <strong>rigorosamente bit-identico</strong>; quando &egrave; attivo, porta spettro, LUFS integrato e True Peak dentro i target <strong>&ldquo;Laoum&rdquo;</strong>.
         </p>
 
         <div class="hero-cta">
@@ -132,9 +132,9 @@
 
         <div class="module-card">
           <div class="module-icon" style="color: #22d3ee;">⚡</div>
-          <h3>Equalizzazione Adattiva (Attivabile / Bypass)</h3>
+          <h3>Correttore Adattivo EQ + Loudness &amp; True-Peak</h3>
           <p>
-            Banco correttivo a 8 bande a zero latenza (38 Hz - 10 kHz) con Auto-Gain RMS e range fino a &plusmn;18 dB (default &plusmn;12 dB): apprende lo spettro durante la riproduzione rispetto ai target Laoum, con controlli Blocca, Azzera, Max &plusmn;6/&plusmn;12/&plusmn;18 dB e Intensit&agrave; 0&ndash;100%. In bypass resta 100% bit-identico.
+            Banco correttivo a 8 bande (fino a &plusmn;18 dB) pi&ugrave; controllo adattivo Loudness Trim (-12.5 LUFS in MASTER / -6.5 dBFS in MIX) e Limiter True-Peak 4x a zero latenza (&le; -1.0 dBTP, zero OVER), con sub-toggle indipendenti EQ e LUFS/TP, Blocca, Azzera e Intensit&agrave; 0&ndash;100%.
           </p>
         </div>
 
