@@ -1,4 +1,4 @@
-name: Finish macOS Universal Release (Remaining 2 Plugins)
+name: Publish macOS Universal Release (9 PKGs)
 
 on:
   workflow_dispatch:
@@ -8,226 +8,11 @@ permissions:
   actions: read
 
 jobs:
-  build-remaining:
-    name: macOS Universal (${{ matrix.display_name }})
-    runs-on: macos-15-intel
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - slug: little-cosm
-            display_name: PLF Little Cosm
-            product_name: PLF Little Cosm
-            devkit_zip: PLF_Little_Cosm_Dev_Kit_v1.1.0.zip
-            target: PLF_Little_Cosm
-            pkg_name: INSTALLA_PLF_Little_Cosm_macOS.pkg
-            bundle_id: com.plfantigravity.plflittlecosm
-            version: 1.1.0
-            juce_tag: 7.0.12
-          - slug: detector
-            display_name: PLF Detector
-            product_name: PLF Detector
-            devkit_zip: PLF_Detector_Dev_Kit_v1.2.0.zip
-            target: PLFDetector
-            pkg_name: INSTALLA_PLF_Detector_macOS.pkg
-            bundle_id: com.plfaudio.plfdetector
-            version: 1.2.0
-            juce_tag: 8.0.15
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Select Xcode
-        shell: bash
-        run: |
-          ls -d /Applications/Xcode*.app || true
-          if [ "${{ matrix.juce_tag }}" = "7.0.12" ] && [ -d "/Applications/Xcode_15.4.app" ]; then
-            sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
-          fi
-          xcodebuild -version
-          xcrun --show-sdk-version
-
-      - name: Cache JUCE ${{ matrix.juce_tag }}
-        id: cache-juce
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/JUCE-${{ matrix.juce_tag }}
-          key: juce-src-${{ matrix.juce_tag }}
-
-      - name: Fetch JUCE ${{ matrix.juce_tag }}
-        if: steps.cache-juce.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          git clone --depth 1 --branch "${{ matrix.juce_tag }}" https://github.com/juce-framework/JUCE.git "${{ runner.temp }}/JUCE-${{ matrix.juce_tag }}"
-
-      - name: Patch JUCE 7.0.12 for macOS 15+ SDK if needed
-        if: matrix.juce_tag == '7.0.12'
-        shell: bash
-        run: |
-          SDK_MAJOR=$(xcrun --show-sdk-version | cut -d. -f1)
-          echo "Detected macOS SDK major version: $SDK_MAJOR"
-          if [ "$SDK_MAJOR" -ge 15 ]; then
-            MAC_WIN="${{ runner.temp }}/JUCE-7.0.12/modules/juce_gui_basics/native/juce_Windowing_mac.mm"
-            if [ -f "$MAC_WIN" ]; then
-              python3 - "$MAC_WIN" << 'PYEOF'
-          import sys, re
-          p = sys.argv[1]
-          with open(p, "r", encoding="utf-8") as f:
-              s = f.read()
-          if "CGWindowListCreateImage" in s and "PLF_CG_PATCH" not in s:
-              s = s.replace("#include <AppKit/AppKit.h>", "#include <AppKit/AppKit.h>\n// PLF_CG_PATCH\n", 1)
-              s = re.sub(
-                  r"CGImageRef\s+\w+\s*=\s*CGWindowListCreateImage\s*\([^;]+\);",
-                  "CGImageRef screenShot = nullptr;",
-                  s,
-              )
-              with open(p, "w", encoding="utf-8") as f:
-                  f.write(s)
-              print("Patched CGWindowListCreateImage for SDK >= 15")
-          PYEOF
-            fi
-          fi
-
-      - name: Extract Dev Kit
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/src"
-          unzip -q "devkits/${{ matrix.devkit_zip }}" -d "$RUNNER_TEMP/src"
-          SRC_DIR="$(find "$RUNNER_TEMP/src" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          echo "SRC_DIR=$SRC_DIR" >> "$GITHUB_ENV"
-
-      - name: Configure and Build Universal Binary (arm64 + x86_64, macOS 12.0+)
-        shell: bash
-        run: |
-          BUILD_DIR="$RUNNER_TEMP/build"
-          cmake -S "$SRC_DIR" -B "$BUILD_DIR" \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET="12.0" \
-            -DJUCE_PATH="${{ runner.temp }}/JUCE-${{ matrix.juce_tag }}"
-          cmake --build "$BUILD_DIR" --config Release --target "${{ matrix.target }}_VST3" "${{ matrix.target }}_AU" --parallel
-          echo "BUILD_DIR=$BUILD_DIR" >> "$GITHUB_ENV"
-
-      - name: Verify Universal Binary & Ad-Hoc Sign
-        shell: bash
-        run: |
-          VST3_PATH="$(find "$BUILD_DIR" -maxdepth 5 -type d -name "${{ matrix.product_name }}.vst3" | head -n 1)"
-          AU_PATH="$(find "$BUILD_DIR" -maxdepth 5 -type d -name "${{ matrix.product_name }}.component" | head -n 1)"
-          test -d "$VST3_PATH"
-          test -d "$AU_PATH"
-          echo "VST3_PATH=$VST3_PATH" >> "$GITHUB_ENV"
-          echo "AU_PATH=$AU_PATH" >> "$GITHUB_ENV"
-
-          for BUNDLE in "$VST3_PATH" "$AU_PATH"; do
-            BIN="$(find "$BUNDLE/Contents/MacOS" -type f -perm +111 | head -n 1)"
-            INFO="$(lipo -info "$BIN")"
-            echo "$INFO"
-            echo "$INFO" | grep -q "x86_64"
-            echo "$INFO" | grep -q "arm64"
-            codesign --force --deep --sign - "$BUNDLE"
-            codesign --verify --deep --strict "$BUNDLE"
-          done
-
-      - name: Build macOS .pkg Installer
-        shell: bash
-        run: |
-          OUT_DIR="$RUNNER_TEMP/out"
-          PKGROOT="$RUNNER_TEMP/pkgroot"
-          PKGSCRIPTS="$RUNNER_TEMP/pkgscripts"
-          WORK="$RUNNER_TEMP/pkgwork"
-          mkdir -p "$OUT_DIR" "$PKGROOT/Library/Audio/Plug-Ins/VST3/PLF Audio Lab" "$PKGROOT/Library/Audio/Plug-Ins/Components" "$PKGSCRIPTS" "$WORK"
-
-          cp -R "$VST3_PATH" "$PKGROOT/Library/Audio/Plug-Ins/VST3/PLF Audio Lab/"
-          cp -R "$AU_PATH" "$PKGROOT/Library/Audio/Plug-Ins/Components/"
-
-          cat > "$PKGSCRIPTS/postinstall" << 'EOF'
-          #!/bin/bash
-          VST3="/Library/Audio/Plug-Ins/VST3/PLF Audio Lab/${{ matrix.product_name }}.vst3"
-          AU="/Library/Audio/Plug-Ins/Components/${{ matrix.product_name }}.component"
-          if [ -d "$VST3" ]; then
-            xattr -cr "$VST3" 2>/dev/null || true
-            codesign --force --deep --sign - "$VST3" 2>/dev/null || true
-          fi
-          if [ -d "$AU" ]; then
-            xattr -cr "$AU" 2>/dev/null || true
-            codesign --force --deep --sign - "$AU" 2>/dev/null || true
-          fi
-          exit 0
-          EOF
-          chmod +x "$PKGSCRIPTS/postinstall"
-
-          pkgbuild \
-            --root "$PKGROOT" \
-            --scripts "$PKGSCRIPTS" \
-            --identifier "${{ matrix.bundle_id }}.pkg" \
-            --version "${{ matrix.version }}" \
-            --install-location "/" \
-            "$WORK/component.pkg"
-
-          cat > "$WORK/welcome.html" << 'EOF'
-          <!DOCTYPE html>
-          <html><body style="font-family: -apple-system, sans-serif; padding: 8px;">
-          <h2>${{ matrix.display_name }} v${{ matrix.version }}</h2>
-          <p><strong>Universal Binary</strong> per macOS 12 Monterey e successivi (Intel <code>x86_64</code> e Apple Silicon M1/M2/M3/M4 <code>arm64</code>).</p>
-          <p>Questo installer copia automaticamente:</p>
-          <ul>
-            <li><strong>VST3</strong> in <code>/Library/Audio/Plug-Ins/VST3/PLF Audio Lab/</code></li>
-            <li><strong>Audio Unit (AU)</strong> in <code>/Library/Audio/Plug-Ins/Components/</code></li>
-          </ul>
-          </body></html>
-          EOF
-
-          cat > "$WORK/distribution.xml" << EOF
-          <?xml version="1.0" encoding="utf-8"?>
-          <installer-gui-script minSpecVersion="2">
-              <title>${{ matrix.display_name }} v${{ matrix.version }} (macOS Universal)</title>
-              <allowed-os-versions>
-                  <os-version min="12.0"/>
-              </allowed-os-versions>
-              <options customize="never" require-scripts="false" hostArchitectures="x86_64,arm64"/>
-              <welcome file="welcome.html" mime-type="text/html"/>
-              <choices-outline>
-                  <line choice="default">
-                      <line choice="${{ matrix.bundle_id }}.pkg"/>
-                  </line>
-              </choices-outline>
-              <choice id="default"/>
-              <choice id="${{ matrix.bundle_id }}.pkg" visible="false">
-                  <pkg-ref id="${{ matrix.bundle_id }}.pkg"/>
-              </choice>
-              <pkg-ref id="${{ matrix.bundle_id }}.pkg" version="${{ matrix.version }}" onConclusion="none">component.pkg</pkg-ref>
-          </installer-gui-script>
-          EOF
-
-          productbuild \
-            --distribution "$WORK/distribution.xml" \
-            --resources "$WORK" \
-            --package-path "$WORK" \
-            "$OUT_DIR/${{ matrix.pkg_name }}"
-
-          cp -R "$VST3_PATH" "$OUT_DIR/"
-          cp -R "$AU_PATH" "$OUT_DIR/"
-          ls -lh "$OUT_DIR"
-
-      - name: Upload macOS Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: macos-${{ matrix.slug }}
-          path: ${{ runner.temp }}/out/
-          retention-days: 14
-
   publish-release:
     name: Build Suite PKG & Publish GitHub Release
-    needs: build-remaining
     runs-on: macos-15-intel
     steps:
-      - name: Download new macOS artifacts (Little Cosm & Detector)
-        uses: actions/download-artifact@v4
-        with:
-          path: ${{ runner.temp }}/artifacts
-
-      - name: Download 6 previously built macOS artifacts from run 50849797840
+      - name: Download all 8 macOS artifacts (runs 50849797840 & 50856259655)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
@@ -235,7 +20,7 @@ jobs:
           ART="${{ runner.temp }}/artifacts"
           mkdir -p "$ART"
           gh run download 50849797840 -R "$GITHUB_REPOSITORY" -D "$ART"
-          echo "Downloaded artifact directories:"
+          gh run download 50856259655 -R "$GITHUB_REPOSITORY" -D "$ART"
           ls -la "$ART"
 
       - name: Build Complete Suite macOS Universal .pkg
@@ -339,10 +124,11 @@ jobs:
         run: |
           REL="$RUNNER_TEMP/release"
           TAG="macos-universal"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" \
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+              --target main \
               --title "PLF Audio Lab — macOS Universal Installers (Monterey+ Intel & Apple Silicon)" \
               --notes "Installer .pkg 1-click Universal Binary (x86_64 Intel + arm64 Apple Silicon M1–M4) per macOS 12 Monterey e successivi. Include VST3 e Audio Unit (AU) per tutti gli 8 plugin della suite PLF Audio Lab."
           fi
-          gh release upload "$TAG" "$REL"/*.pkg --clobber
-          gh release view "$TAG"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$REL"/*.pkg --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY"
