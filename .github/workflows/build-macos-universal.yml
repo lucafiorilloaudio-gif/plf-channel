@@ -14,7 +14,7 @@ permissions:
 jobs:
   build-plugin:
     name: macOS Universal (${{ matrix.display_name }})
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
@@ -290,7 +290,7 @@ jobs:
   publish-release:
     name: Build Suite PKG & Publish GitHub Release
     needs: build-plugin
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Download all macOS artifacts
         uses: actions/download-artifact@v4
